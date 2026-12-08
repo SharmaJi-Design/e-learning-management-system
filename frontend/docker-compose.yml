@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  student-app:
+    build:
+      context: ./student-app
+    container_name: student-app
+    ports:
+      - "5001:80"
+    environment:
+      - VITE_API_HOST=http://localhost
+    networks:
+      - elearning
+
+  admin-app:
+    build:
+      context: ./admin-app
+    container_name: admin-app
+    ports:
+      - "5002:80"
+    environment:
+      - VITE_API_HOST=http://localhost:8000
+    networks:
+      - elearning
+
+  instructor-app:
+    build:
+      context: ./instructor-app
+    container_name: instructor-app
+    ports:
+      - "5003:80"
+    environment:
+      - VITE_API_HOST=http://localhost:8000
+    networks:
+      - elearning
+
+networks:
+  elearning:
+    driver: bridge

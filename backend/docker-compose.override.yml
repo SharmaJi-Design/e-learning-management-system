@@ -1,0 +1,24 @@
+services:
+  auth-service:
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+  user-service:
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8002"]
+
+  course-service:
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8003"]
+
+  content-service:
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8004"]
+
+  enrollment-service:
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8005"]
+
+  assignment-service:
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8006"]
+
+  quiz-service:
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8007"]
+
+  certificate-service:
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8008"]

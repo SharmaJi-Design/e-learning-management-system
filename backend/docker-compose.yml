@@ -1,0 +1,141 @@
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: password123
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - elearning
+    restart: unless-stopped
+
+  auth-service:
+    build:
+      context: ./auth-service
+    container_name: auth-service
+    ports:
+      - "8001:8000"
+    environment:
+      - DATABASE_URL=mongodb://root:password123@mongodb:27017/auth_db
+      - SERVICE_NAME=auth-service
+    depends_on:
+      - mongodb
+    networks:
+      - elearning
+    restart: unless-stopped
+
+  user-service:
+    build:
+      context: ./user-service
+    container_name: user-service
+    ports:
+      - "8002:8002"
+    environment:
+      - DATABASE_URL=mongodb://root:password123@mongodb:27017/user_db
+      - SERVICE_NAME=user-service
+    depends_on:
+      - mongodb
+    networks:
+      - elearning
+    restart: unless-stopped
+
+  course-service:
+    build:
+      context: ./course-service
+    container_name: course-service
+    ports:
+      - "8003:8003"
+    environment:
+      - DATABASE_URL=mongodb://root:password123@mongodb:27017/course_db
+      - SERVICE_NAME=course-service
+    depends_on:
+      - mongodb
+    networks:
+      - elearning
+    restart: unless-stopped
+
+  content-service:
+    build:
+      context: ./content-service
+    container_name: content-service
+    ports:
+      - "8004:8004"
+    environment:
+      - DATABASE_URL=mongodb://root:password123@mongodb:27017/content_db
+      - SERVICE_NAME=content-service
+    depends_on:
+      - mongodb
+    networks:
+      - elearning
+    restart: unless-stopped
+
+  enrollment-service:
+    build:
+      context: ./enrollment-service
+    container_name: enrollment-service
+    ports:
+      - "8009:8005"
+    environment:
+      - DATABASE_URL=mongodb://root:password123@mongodb:27017/enrollment_db
+      - SERVICE_NAME=enrollment-service
+    depends_on:
+      - mongodb
+    networks:
+      - elearning
+    restart: unless-stopped
+
+  assignment-service:
+    build:
+      context: ./assignment-service
+    container_name: assignment-service
+    ports:
+      - "8006:8006"
+    environment:
+      - DATABASE_URL=mongodb://root:password123@mongodb:27017/assignment_db
+      - SERVICE_NAME=assignment-service
+    depends_on:
+      - mongodb
+    networks:
+      - elearning
+    restart: unless-stopped
+
+  quiz-service:
+    build:
+      context: ./quiz-service
+    container_name: quiz-service
+    ports:
+      - "8007:8007"
+    environment:
+      - DATABASE_URL=mongodb://root:password123@mongodb:27017/quiz_db
+      - SERVICE_NAME=quiz-service
+    depends_on:
+      - mongodb
+    networks:
+      - elearning
+    restart: unless-stopped
+
+  certificate-service:
+    build:
+      context: ./certificate-service
+    container_name: certificate-service
+    ports:
+      - "8008:8008"
+    environment:
+      - DATABASE_URL=mongodb://root:password123@mongodb:27017/certificate_db
+      - SERVICE_NAME=certificate-service
+    depends_on:
+      - mongodb
+    networks:
+      - elearning
+    restart: unless-stopped
+
+volumes:
+  mongodb_data:
+
+networks:
+  elearning:
+    driver: bridge
